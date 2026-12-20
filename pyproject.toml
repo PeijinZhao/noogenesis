@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "noogenesis"
+dynamic = ["version"]
+description = "An artificial-life testbed for measuring consciousness-related signatures, such as perturbational complexity, in continuous cellular automata."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Peijin Zhao" }]
+keywords = [
+    "artificial-life",
+    "cellular-automata",
+    "lenia",
+    "flow-lenia",
+    "consciousness",
+    "perturbational-complexity-index",
+    "lempel-ziv",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Life",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "pillow>=10.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+noogenesis = "noogenesis.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/PeijinZhao/noogenesis"
+Issues = "https://github.com/PeijinZhao/noogenesis/issues"
+
+[tool.hatch.version]
+path = "src/noogenesis/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/noogenesis"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

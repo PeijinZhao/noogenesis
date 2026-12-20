@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use noogenesis in your research, please cite it as below."
+title: "noogenesis: an artificial-life testbed for measuring consciousness-related signatures"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/PeijinZhao/noogenesis"
+authors:
+  - given-names: Peijin
+    family-names: Zhao
+keywords:
+  - artificial life
+  - cellular automata
+  - Flow-Lenia
+  - perturbational complexity index
+  - consciousness
